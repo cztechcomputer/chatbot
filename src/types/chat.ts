@@ -3,6 +3,12 @@ export type N8nMessageResponse = {
 	output: string;
 };
 
+export interface Message {
+	role: "user" | "assistant";
+	content: string;
+	timestamp: Date;
+}
+
 export interface optionButton {
 	icon: any;
 	command: () => void;

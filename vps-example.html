@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website với Chat Interface - VPS Example</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: white;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+        .card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+    </style>
+    
+    <!-- Script từ VPS - Thay đổi URL này theo domain của bạn -->
+    <script type="module" src="https://your-domain.com/chat/index.js"></script>
+</head>
+<body>
+    <div class="status">🚀 VPS Deployed</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Website với Chat Interface</h1>
+            <p>Đây là ví dụ website sử dụng chat interface đã được deploy lên VPS với tên "MrKhổng Mạnh"</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>🎨 Thiết kế Premium</h3>
+                <p>Chat interface với thiết kế glassmorphism hiện đại, smooth animations và responsive design hoàn hảo trên mọi thiết bị.</p>
+            </div>
+            
+            <div class="card">
+                <h3>🌙 Dark Mode</h3>
+                <p>Tự động phát hiện theme hệ thống và chuyển đổi mượt mà giữa light mode và dark mode.</p>
+            </div>
+            
+            <div class="card">
+                <h3>🎯 Quick Actions</h3>
+                <p>Nút gợi ý thông minh giúp người dùng mới bắt đầu cuộc trò chuyện một cách dễ dàng.</p>
+            </div>
+            
+            <div class="card">
+                <h3>⚡ Performance</h3>
+                <p>Được tối ưu hóa với gzip compression, lazy loading và caching để đảm bảo tốc độ tải nhanh.</p>
+            </div>
+            
+            <div class="card">
+                <h3>🔒 Security</h3>
+                <p>Built-in XSS protection, CSP compatible và CORS enabled cho bảo mật tối đa.</p>
+            </div>
+            
+            <div class="card">
+                <h3>📱 Responsive</h3>
+                <p>Hoạt động hoàn hảo trên desktop, tablet và mobile với adaptive layouts thông minh.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>🎉 Chat Interface đã sẵn sàng!</h3>
+            <p>Click vào nút chat ở góc phải dưới để bắt đầu trò chuyện với "MrKhổng Mạnh"</p>
+        </div>
+    </div>
+    
+    <!-- Chat Interface - Thay đổi hostname theo n8n webhook của bạn -->
+    <n8n-embedded-chat-interface 
+        label="MrKhổng Mạnh"
+        hostname="https://your-n8n-webhook.com/webhook/:id"
+        primary-color="#667eea"
+        secondary-color="#764ba2"
+        background-color="#f8fafc"
+        text-color="#1f2937"
+        accent-color="#3b82f6"
+        surface-color="#ffffff"
+        border-color="#e2e8f0"
+        success-color="#10b981"
+        warning-color="#f59e0b"
+        error-color="#ef4444"
+        open-on-start="false">
+    </n8n-embedded-chat-interface>
+</body>
+</html>

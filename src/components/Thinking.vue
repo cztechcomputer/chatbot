@@ -1,58 +1,34 @@
 <template>
-  <div class="thinking-chip-wrapper">
-    <span class="thinking-chip">
-      <span class="chip-text">Thinking</span>
-    </span>
+  <div class="flex items-center gap-2">
+    <div class="flex space-x-1">
+      <div 
+        v-for="i in 3" 
+        :key="i"
+        class="size-2 rounded-full bg-primary/60 animate-bounce"
+        :style="{ animationDelay: `${(i - 1) * 0.15}s` }"
+      ></div>
+    </div>
+    <span class="text-sm text-gray-600 dark:text-gray-400 font-medium">AI is thinking...</span>
   </div>
 </template>
 
 <script setup lang="ts">
-// Keine Props mehr nötig
+// No props needed
 </script>
 
 <style scoped>
-.thinking-chip-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-}
-
-.thinking-chip {
-  position: relative;
-  display: inline-block;
-  padding: 0.3em 0.8em;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(80, 0, 80, 0.08);
-  overflow: hidden;
-  font-weight: 500;
-  font-size: 0.85em;
-  min-width: 70px;
-}
-
-.chip-text {
-  position: relative;
-  letter-spacing: 0.04em;
-  background: linear-gradient(90deg, 
-    #a7476f 0%, 
-    #6a5cff 25%, 
-    #a7476f 50%, 
-    #6a5cff 75%, 
-    #a7476f 100%);
-  background-size: 200% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-gradient-slide 2s ease-in-out infinite;
-}
-
-@keyframes text-gradient-slide {
-  0% {
-    background-position: -200% 0;
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
   }
-  100% {
-    background-position: 200% 0;
+  40% {
+    transform: scale(1);
+    opacity: 1;
   }
+}
+
+.animate-bounce {
+  animation: bounce 1.4s ease-in-out infinite both;
 }
 </style>
